@@ -5,7 +5,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions
 follow [Semantic Versioning](https://semver.org/). This file is generated at
 each release from the Conventional Commits: do not edit it by hand.
 
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-06
 
 ### Added
 
@@ -16,3 +16,5 @@ each release from the Conventional Commits: do not edit it by hand.
 - Scene actions: ring a device, send a message, open a link, share a text, run a command of a computer, mute the ringer.
 - Dashboard widgets: the devices (at home or away, battery, Ring button) and the last notifications; "Share the content of notifications" can keep only the application names.
 - English, French, German and Spanish everywhere: settings, devices, widgets, scenes and documentation.
+
+[0.1.0]: https://github.com/William-De71/gladys-kde-connect/releases/tag/v0.1.0
