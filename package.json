@@ -1,0 +1,43 @@
+{
+  "name": "gladys-kde-connect",
+  "version": "0.1.0",
+  "private": true,
+  "description": "External Gladys Assistant integration for KDE Connect: phones and computers on the local network, battery, presence, notifications, calls, ring; scenes and widgets.",
+  "homepage": "https://github.com/William-De71/gladys-kde-connect",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/William-De71/gladys-kde-connect.git"
+  },
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test",
+    "coverage": "node --test --experimental-test-coverage"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@gladysassistant/integration-sdk": "^0.16.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "gladys-assistant",
+    "gladys-assistant-integration",
+    "kde-connect",
+    "gsconnect",
+    "android",
+    "home-automation"
+  ]
+}

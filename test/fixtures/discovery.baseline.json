@@ -1,0 +1,412 @@
+{
+  "devices": {
+    "phone": {
+      "external_id": "ext:test-integration:device:f00dfeedcafe4b1d9a3c5e7f00112233",
+      "should_poll": false,
+      "params": ["KDECONNECT_ID", "KDECONNECT_HOST", "KDECONNECT_PORT"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:device:f00dfeedcafe4b1d9a3c5e7f00112233:connected",
+          "category": "presence-sensor",
+          "type": "binary",
+          "min": 0,
+          "max": 1,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:f00dfeedcafe4b1d9a3c5e7f00112233:pairing",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:f00dfeedcafe4b1d9a3c5e7f00112233:battery",
+          "category": "battery",
+          "type": "integer",
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:f00dfeedcafe4b1d9a3c5e7f00112233:charging",
+          "category": "battery",
+          "type": "charging",
+          "min": 0,
+          "max": 1,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:f00dfeedcafe4b1d9a3c5e7f00112233:signal",
+          "category": "signal",
+          "type": "integer",
+          "min": 0,
+          "max": 4,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:f00dfeedcafe4b1d9a3c5e7f00112233:network",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:f00dfeedcafe4b1d9a3c5e7f00112233:call",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:f00dfeedcafe4b1d9a3c5e7f00112233:notification",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:device:f00dfeedcafe4b1d9a3c5e7f00112233:ring",
+          "category": "button",
+          "type": "push",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "config_schema": [
+      {
+        "key": "intro",
+        "type": "section"
+      },
+      {
+        "key": "device_name",
+        "type": "string"
+      },
+      {
+        "key": "discovery",
+        "type": "boolean"
+      },
+      {
+        "key": "addresses",
+        "type": "string"
+      },
+      {
+        "key": "commands",
+        "type": "string"
+      },
+      {
+        "key": "notification_content",
+        "type": "boolean"
+      },
+      {
+        "key": "language",
+        "type": "select"
+      }
+    ],
+    "config_options": {
+      "language": ["auto", "en", "fr", "de", "es"]
+    },
+    "actions": ["test_connection"],
+    "widgets": [
+      {
+        "key": "devices",
+        "settings": ["ring_device"]
+      },
+      {
+        "key": "notifications",
+        "settings": []
+      }
+    ],
+    "widget_actions": ["ring"],
+    "scene_triggers": [
+      {
+        "key": "notification_received",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "app",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "app",
+            "type": "string"
+          },
+          {
+            "key": "title",
+            "type": "string"
+          },
+          {
+            "key": "text",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "call_changed",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "event",
+            "options": ["ringing", "talking", "missed", "ended"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "event",
+            "type": "string"
+          },
+          {
+            "key": "contact",
+            "type": "string"
+          },
+          {
+            "key": "number",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "ping_received",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "message",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "command_run",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "command",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "command",
+            "type": "string"
+          },
+          {
+            "key": "key",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "share_received",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "kind",
+            "type": "string"
+          },
+          {
+            "key": "content",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "connection_changed",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "state",
+            "options": ["connected", "disconnected"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "device_name",
+            "type": "string"
+          },
+          {
+            "key": "state",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "scene_actions": [
+      {
+        "key": "ring_device",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "key": "send_message",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "message",
+            "options": []
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "key": "open_url",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "url",
+            "options": []
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "key": "share_text",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "text",
+            "options": []
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "key": "run_command",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "command",
+            "options": []
+          }
+        ],
+        "outputs": [
+          {
+            "key": "command_name",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "mute_ringer",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          }
+        ],
+        "outputs": []
+      }
+    ]
+  }
+}

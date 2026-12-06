@@ -1,0 +1,1219 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "KDE Connect",
+  "description": {
+    "en": "Phones and computers through KDE Connect: presence, battery, notifications, calls, ring.",
+    "fr": "Téléphones et ordinateurs via KDE Connect : présence, batterie, notifications, appels, sonnerie.",
+    "de": "Telefone und Computer über KDE Connect: Anwesenheit, Akku, Benachrichtigungen, Anrufe, Klingeln.",
+    "es": "Teléfonos y ordenadores con KDE Connect: presencia, batería, notificaciones, llamadas, timbre."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-kde-connect:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["notifications", "network"],
+  "keywords": [
+    "KDE Connect",
+    "GSConnect",
+    "Valent",
+    "Android",
+    "smartphone",
+    "téléphone",
+    "Handy",
+    "find my phone",
+    "présence",
+    "notifications"
+  ],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-kde-connect/main/cover.jpg",
+  "transports": ["local"],
+  "network_discovery": [
+    {
+      "type": "mdns",
+      "service": "_kdeconnect._udp"
+    },
+    {
+      "type": "udp-broadcast",
+      "ports": [1716]
+    }
+  ],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "KDE Connect",
+        "fr": "KDE Connect",
+        "de": "KDE Connect",
+        "es": "KDE Connect"
+      },
+      "description": {
+        "en": "KDE Connect is the free app that links your phones and computers on your local network (Android, iPhone, KDE, GNOME with GSConnect, Windows, macOS). Gladys joins in as one more device: install KDE Connect on the device, stay on the same network, then Discover and add it: accept the pairing on the device. Nothing goes through the Internet.",
+        "fr": "KDE Connect est l’application libre qui relie vos téléphones et ordinateurs sur votre réseau local (Android, iPhone, KDE, GNOME avec GSConnect, Windows, macOS). Gladys s’y joint comme un appareil de plus : installez KDE Connect sur l’appareil, restez sur le même réseau, puis Découvrez-le et ajoutez-le : acceptez l’association sur l’appareil. Rien ne passe par Internet.",
+        "de": "KDE Connect ist die freie App, die deine Telefone und Computer im lokalen Netzwerk verbindet (Android, iPhone, KDE, GNOME mit GSConnect, Windows, macOS). Gladys kommt als weiteres Gerät dazu: Installiere KDE Connect auf dem Gerät, bleib im selben Netzwerk, dann unter Entdecken hinzufügen und die Kopplung auf dem Gerät annehmen. Nichts läuft über das Internet.",
+        "es": "KDE Connect es la app libre que une sus teléfonos y ordenadores en su red local (Android, iPhone, KDE, GNOME con GSConnect, Windows, macOS). Gladys se une como un dispositivo más: instale KDE Connect en el dispositivo, quédese en la misma red, luego Descúbralo y añádalo: acepte la vinculación en el dispositivo. Nada pasa por Internet."
+      },
+      "links": [
+        {
+          "url": "https://kdeconnect.kde.org/",
+          "label": {
+            "en": "KDE Connect",
+            "fr": "KDE Connect",
+            "de": "KDE Connect",
+            "es": "KDE Connect"
+          }
+        },
+        {
+          "url": "https://github.com/William-De71/gladys-kde-connect/blob/main/docs/en.md",
+          "label": {
+            "en": "Integration documentation",
+            "fr": "Documentation de l’intégration",
+            "de": "Dokumentation der Integration",
+            "es": "Documentación de la integración"
+          }
+        }
+      ]
+    },
+    {
+      "key": "device_name",
+      "type": "string",
+      "required": false,
+      "default": "Gladys",
+      "label": {
+        "en": "Name of Gladys on the devices",
+        "fr": "Nom de Gladys sur les appareils",
+        "de": "Name von Gladys auf den Geräten",
+        "es": "Nombre de Gladys en los dispositivos"
+      },
+      "description": {
+        "en": "How Gladys appears in KDE Connect (up to 32 characters).",
+        "fr": "Le nom de Gladys dans KDE Connect (32 caractères au plus).",
+        "de": "Wie Gladys in KDE Connect erscheint (höchstens 32 Zeichen).",
+        "es": "Cómo aparece Gladys en KDE Connect (32 caracteres como máximo)."
+      }
+    },
+    {
+      "key": "discovery",
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Find the devices on the network",
+        "fr": "Trouver les appareils sur le réseau",
+        "de": "Geräte im Netzwerk finden",
+        "es": "Buscar los dispositivos en la red"
+      },
+      "description": {
+        "en": "Gladys listens to their announcements (mDNS and UDP port 1716).",
+        "fr": "Gladys écoute leurs annonces (mDNS et UDP port 1716).",
+        "de": "Gladys hört auf ihre Ankündigungen (mDNS und UDP-Port 1716).",
+        "es": "Gladys escucha sus anuncios (mDNS y UDP puerto 1716)."
+      }
+    },
+    {
+      "key": "addresses",
+      "type": "string",
+      "required": false,
+      "label": {
+        "en": "Device addresses (optional)",
+        "fr": "Adresses des appareils (facultatif)",
+        "de": "Geräteadressen (optional)",
+        "es": "Direcciones de los dispositivos (opcional)"
+      },
+      "description": {
+        "en": "When discovery does not find them: IP addresses, comma separated (port 1716 by default).",
+        "fr": "Si la découverte ne les trouve pas : adresses IP séparées par des virgules (port 1716 par défaut).",
+        "de": "Wenn die Suche sie nicht findet: IP-Adressen, durch Kommas getrennt (standardmäßig Port 1716).",
+        "es": "Si la búsqueda no los encuentra: direcciones IP separadas por comas (puerto 1716 por defecto)."
+      },
+      "placeholder": {
+        "en": "192.168.1.42, 192.168.1.50",
+        "fr": "192.168.1.42, 192.168.1.50",
+        "de": "192.168.1.42, 192.168.1.50",
+        "es": "192.168.1.42, 192.168.1.50"
+      }
+    },
+    {
+      "key": "commands",
+      "type": "string",
+      "required": false,
+      "label": {
+        "en": "Commands offered to the devices",
+        "fr": "Commandes proposées aux appareils",
+        "de": "Befehle für die Geräte",
+        "es": "Órdenes ofrecidas a los dispositivos"
+      },
+      "description": {
+        "en": "Names separated by commas: they appear in \"Run command\" on the paired devices and trigger your scenes.",
+        "fr": "Noms séparés par des virgules : ils apparaissent dans « Exécuter une commande » sur les appareils associés et déclenchent vos scènes.",
+        "de": "Namen durch Kommas getrennt: Sie erscheinen unter „Befehl ausführen“ auf den gekoppelten Geräten und lösen deine Szenen aus.",
+        "es": "Nombres separados por comas: aparecen en «Ejecutar orden» en los dispositivos vinculados y disparan sus escenas."
+      },
+      "placeholder": {
+        "en": "Lights off, Movie mode",
+        "fr": "Tout éteindre, Mode cinéma",
+        "de": "Alles aus, Kinomodus",
+        "es": "Apagar todo, Modo cine"
+      }
+    },
+    {
+      "key": "notification_content",
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Share the content of notifications",
+        "fr": "Partager le contenu des notifications",
+        "de": "Inhalt der Benachrichtigungen teilen",
+        "es": "Compartir el contenido de las notificaciones"
+      },
+      "description": {
+        "en": "Title and text of notifications and callers in scenes and widgets; off: the application only.",
+        "fr": "Titre et texte des notifications et appelants dans les scènes et widgets ; désactivé : l’application seulement.",
+        "de": "Titel und Text der Benachrichtigungen und Anrufer in Szenen und Widgets; aus: nur die App.",
+        "es": "Título y texto de las notificaciones y llamantes en escenas y widgets; desactivado: solo la app."
+      }
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "default": "auto",
+      "label": {
+        "en": "Language of the texts",
+        "fr": "Langue des textes",
+        "de": "Sprache der Texte",
+        "es": "Idioma de los textos"
+      },
+      "description": {
+        "en": "Feature names and their states. Automatic: the language of your dashboard.",
+        "fr": "Noms des fonctionnalités et leurs états. Automatique : la langue de votre tableau de bord.",
+        "de": "Namen der Funktionen und ihre Zustände. Automatisch: die Sprache deines Dashboards.",
+        "es": "Nombres de las funciones y sus estados. Automático: el idioma de su panel."
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "English",
+            "de": "English",
+            "es": "English"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "Français",
+            "fr": "Français",
+            "de": "Français",
+            "es": "Français"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "Deutsch",
+            "fr": "Deutsch",
+            "de": "Deutsch",
+            "es": "Deutsch"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Español",
+            "fr": "Español",
+            "de": "Español",
+            "es": "Español"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Show the devices",
+        "fr": "Afficher les appareils",
+        "de": "Geräte anzeigen",
+        "es": "Mostrar los dispositivos"
+      },
+      "description": {
+        "en": "Looks for the devices and shows their connection and pairing.",
+        "fr": "Cherche les appareils et montre leur connexion et leur association.",
+        "de": "Sucht die Geräte und zeigt Verbindung und Kopplung.",
+        "es": "Busca los dispositivos y muestra su conexión y vinculación."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "devices",
+      "icon": "smartphone",
+      "label": {
+        "en": "KDE Connect devices",
+        "fr": "Appareils KDE Connect",
+        "de": "KDE-Connect-Geräte",
+        "es": "Dispositivos KDE Connect"
+      },
+      "description": {
+        "en": "Your phones and computers: at home or away, battery, and a Ring button.",
+        "fr": "Vos téléphones et ordinateurs : présents ou absents, batterie, et un bouton Faire sonner.",
+        "de": "Deine Telefone und Computer: da oder weg, Akku und eine Taste zum Klingeln.",
+        "es": "Sus teléfonos y ordenadores: en casa o fuera, batería y un botón Hacer sonar."
+      },
+      "settings": [
+        {
+          "key": "ring_device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Device of the Ring button",
+            "fr": "Appareil du bouton Faire sonner",
+            "de": "Gerät der Klingeltaste",
+            "es": "Dispositivo del botón Hacer sonar"
+          },
+          "description": {
+            "en": "Empty: no button.",
+            "fr": "Vide : pas de bouton.",
+            "de": "Leer: keine Taste.",
+            "es": "Vacío: sin botón."
+          }
+        }
+      ],
+      "action_timeout_seconds": 15
+    },
+    {
+      "key": "notifications",
+      "icon": "bell",
+      "label": {
+        "en": "Phone notifications",
+        "fr": "Notifications du téléphone",
+        "de": "Handy-Benachrichtigungen",
+        "es": "Notificaciones del móvil"
+      },
+      "description": {
+        "en": "The last notifications of your paired devices.",
+        "fr": "Les dernières notifications de vos appareils associés.",
+        "de": "Die letzten Benachrichtigungen deiner gekoppelten Geräte.",
+        "es": "Las últimas notificaciones de sus dispositivos vinculados."
+      },
+      "settings": []
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "notification_received",
+      "label": {
+        "en": "KDE Connect: notification received",
+        "fr": "KDE Connect : notification reçue",
+        "de": "KDE Connect: Benachrichtigung erhalten",
+        "es": "KDE Connect: notificación recibida"
+      },
+      "description": {
+        "en": "A new notification on a paired device (not those already there when it connects).",
+        "fr": "Une nouvelle notification sur un appareil associé (pas celles déjà présentes à la connexion).",
+        "de": "Eine neue Benachrichtigung auf einem gekoppelten Gerät (nicht die beim Verbinden schon vorhandenen).",
+        "es": "Una nueva notificación en un dispositivo vinculado (no las que ya había al conectarse)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "Leave empty for any device.",
+            "fr": "Laissez vide pour tout appareil.",
+            "de": "Leer lassen für jedes Gerät.",
+            "es": "Déjelo vacío para cualquier dispositivo."
+          }
+        },
+        {
+          "key": "app",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Application",
+            "fr": "Application",
+            "de": "App",
+            "es": "Aplicación"
+          },
+          "description": {
+            "en": "Its name as on the device. Empty: any.",
+            "fr": "Son nom comme sur l’appareil. Vide : toutes.",
+            "de": "Ihr Name wie auf dem Gerät. Leer: alle.",
+            "es": "Su nombre como en el dispositivo. Vacío: todas."
+          },
+          "placeholder": {
+            "en": "Signal",
+            "fr": "Signal",
+            "de": "Signal",
+            "es": "Signal"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l’appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "app",
+          "type": "string",
+          "label": {
+            "en": "Application",
+            "fr": "Application",
+            "de": "App",
+            "es": "Aplicación"
+          }
+        },
+        {
+          "key": "title",
+          "type": "string",
+          "label": {
+            "en": "Title",
+            "fr": "Titre",
+            "de": "Titel",
+            "es": "Título"
+          }
+        },
+        {
+          "key": "text",
+          "type": "string",
+          "label": {
+            "en": "Text",
+            "fr": "Texte",
+            "de": "Text",
+            "es": "Texto"
+          }
+        }
+      ]
+    },
+    {
+      "key": "call_changed",
+      "label": {
+        "en": "KDE Connect: call",
+        "fr": "KDE Connect : appel",
+        "de": "KDE Connect: Anruf",
+        "es": "KDE Connect: llamada"
+      },
+      "description": {
+        "en": "A call rings, is answered, missed or ends on a paired phone.",
+        "fr": "Un appel sonne, est décroché, manqué ou se termine sur un téléphone associé.",
+        "de": "Ein Anruf klingelt, wird angenommen, verpasst oder endet auf einem gekoppelten Telefon.",
+        "es": "Una llamada suena, se contesta, se pierde o termina en un teléfono vinculado."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "Leave empty for any device.",
+            "fr": "Laissez vide pour tout appareil.",
+            "de": "Leer lassen für jedes Gerät.",
+            "es": "Déjelo vacío para cualquier dispositivo."
+          }
+        },
+        {
+          "key": "event",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Event",
+            "fr": "Événement",
+            "de": "Ereignis",
+            "es": "Evento"
+          },
+          "description": {
+            "en": "Leave empty for any.",
+            "fr": "Laissez vide pour tous.",
+            "de": "Leer lassen für alle.",
+            "es": "Déjelo vacío para todos."
+          },
+          "options": [
+            {
+              "value": "ringing",
+              "label": {
+                "en": "Ringing",
+                "fr": "Sonne",
+                "de": "Klingelt",
+                "es": "Sonando"
+              }
+            },
+            {
+              "value": "talking",
+              "label": {
+                "en": "Answered",
+                "fr": "Décroché",
+                "de": "Angenommen",
+                "es": "Contestada"
+              }
+            },
+            {
+              "value": "missed",
+              "label": {
+                "en": "Missed",
+                "fr": "Manqué",
+                "de": "Verpasst",
+                "es": "Perdida"
+              }
+            },
+            {
+              "value": "ended",
+              "label": {
+                "en": "Ended",
+                "fr": "Terminé",
+                "de": "Beendet",
+                "es": "Terminada"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l’appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "event",
+          "type": "string",
+          "label": {
+            "en": "Event",
+            "fr": "Événement",
+            "de": "Ereignis",
+            "es": "Evento"
+          }
+        },
+        {
+          "key": "contact",
+          "type": "string",
+          "label": {
+            "en": "Contact",
+            "fr": "Contact",
+            "de": "Kontakt",
+            "es": "Contacto"
+          }
+        },
+        {
+          "key": "number",
+          "type": "string",
+          "label": {
+            "en": "Number",
+            "fr": "Numéro",
+            "de": "Nummer",
+            "es": "Número"
+          }
+        }
+      ]
+    },
+    {
+      "key": "ping_received",
+      "label": {
+        "en": "KDE Connect: ping received",
+        "fr": "KDE Connect : ping reçu",
+        "de": "KDE Connect: Ping erhalten",
+        "es": "KDE Connect: ping recibido"
+      },
+      "description": {
+        "en": "\"Send ping\" to Gladys from a paired device: a button in your pocket.",
+        "fr": "« Envoyer un ping » à Gladys depuis un appareil associé : un bouton dans votre poche.",
+        "de": "„Ping senden“ an Gladys von einem gekoppelten Gerät: eine Taste in der Tasche.",
+        "es": "«Enviar ping» a Gladys desde un dispositivo vinculado: un botón en el bolsillo."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "Leave empty for any device.",
+            "fr": "Laissez vide pour tout appareil.",
+            "de": "Leer lassen für jedes Gerät.",
+            "es": "Déjelo vacío para cualquier dispositivo."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l’appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "message",
+          "type": "string",
+          "label": {
+            "en": "Message",
+            "fr": "Message",
+            "de": "Nachricht",
+            "es": "Mensaje"
+          }
+        }
+      ]
+    },
+    {
+      "key": "command_run",
+      "label": {
+        "en": "KDE Connect: command run",
+        "fr": "KDE Connect : commande exécutée",
+        "de": "KDE Connect: Befehl ausgeführt",
+        "es": "KDE Connect: orden ejecutada"
+      },
+      "description": {
+        "en": "A command Gladys offers (configuration) is run from a paired device.",
+        "fr": "Une commande proposée par Gladys (configuration) est lancée depuis un appareil associé.",
+        "de": "Ein von Gladys angebotener Befehl (Konfiguration) wird auf einem gekoppelten Gerät ausgeführt.",
+        "es": "Una orden que ofrece Gladys (configuración) se ejecuta desde un dispositivo vinculado."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "Leave empty for any device.",
+            "fr": "Laissez vide pour tout appareil.",
+            "de": "Leer lassen für jedes Gerät.",
+            "es": "Déjelo vacío para cualquier dispositivo."
+          }
+        },
+        {
+          "key": "command",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Command",
+            "fr": "Commande",
+            "de": "Befehl",
+            "es": "Orden"
+          },
+          "description": {
+            "en": "Its name as in the configuration. Empty: any.",
+            "fr": "Son nom comme dans la configuration. Vide : toutes.",
+            "de": "Sein Name wie in der Konfiguration. Leer: alle.",
+            "es": "Su nombre como en la configuración. Vacío: todas."
+          },
+          "placeholder": {
+            "en": "Lights off",
+            "fr": "Tout éteindre",
+            "de": "Alles aus",
+            "es": "Apagar todo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l’appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "command",
+          "type": "string",
+          "label": {
+            "en": "Command",
+            "fr": "Commande",
+            "de": "Befehl",
+            "es": "Orden"
+          }
+        },
+        {
+          "key": "key",
+          "type": "string",
+          "label": {
+            "en": "Command key",
+            "fr": "Clé de la commande",
+            "de": "Befehlsschlüssel",
+            "es": "Clave de la orden"
+          }
+        }
+      ]
+    },
+    {
+      "key": "share_received",
+      "label": {
+        "en": "KDE Connect: shared to Gladys",
+        "fr": "KDE Connect : partagé avec Gladys",
+        "de": "KDE Connect: mit Gladys geteilt",
+        "es": "KDE Connect: compartido con Gladys"
+      },
+      "description": {
+        "en": "A link or a text is shared to Gladys from a paired device (Share → Gladys).",
+        "fr": "Un lien ou un texte est partagé avec Gladys depuis un appareil associé (Partager → Gladys).",
+        "de": "Ein Link oder Text wird von einem gekoppelten Gerät mit Gladys geteilt (Teilen → Gladys).",
+        "es": "Un enlace o un texto se comparte con Gladys desde un dispositivo vinculado (Compartir → Gladys)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "Leave empty for any device.",
+            "fr": "Laissez vide pour tout appareil.",
+            "de": "Leer lassen für jedes Gerät.",
+            "es": "Déjelo vacío para cualquier dispositivo."
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l’appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "kind",
+          "type": "string",
+          "label": {
+            "en": "Kind (url, text, file)",
+            "fr": "Type (url, text, file)",
+            "de": "Art (url, text, file)",
+            "es": "Tipo (url, text, file)"
+          }
+        },
+        {
+          "key": "content",
+          "type": "string",
+          "label": {
+            "en": "Link or text",
+            "fr": "Lien ou texte",
+            "de": "Link oder Text",
+            "es": "Enlace o texto"
+          }
+        }
+      ]
+    },
+    {
+      "key": "connection_changed",
+      "label": {
+        "en": "KDE Connect: device joins or leaves",
+        "fr": "KDE Connect : appareil arrivé ou parti",
+        "de": "KDE Connect: Gerät kommt oder geht",
+        "es": "KDE Connect: dispositivo llega o se va"
+      },
+      "description": {
+        "en": "A paired device joins the network (connected) or leaves it (disconnected).",
+        "fr": "Un appareil associé rejoint le réseau (connecté) ou le quitte (déconnecté).",
+        "de": "Ein gekoppeltes Gerät betritt das Netzwerk (verbunden) oder verlässt es (getrennt).",
+        "es": "Un dispositivo vinculado entra en la red (conectado) o sale de ella (desconectado)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "Leave empty for any device.",
+            "fr": "Laissez vide pour tout appareil.",
+            "de": "Leer lassen für jedes Gerät.",
+            "es": "Déjelo vacío para cualquier dispositivo."
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Connection",
+            "fr": "Connexion",
+            "de": "Verbindung",
+            "es": "Conexión"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beide.",
+            "es": "Déjelo vacío para ambos."
+          },
+          "options": [
+            {
+              "value": "connected",
+              "label": {
+                "en": "Connected",
+                "fr": "Connecté",
+                "de": "Verbunden",
+                "es": "Conectado"
+              }
+            },
+            {
+              "value": "disconnected",
+              "label": {
+                "en": "Disconnected",
+                "fr": "Déconnecté",
+                "de": "Getrennt",
+                "es": "Desconectado"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l’appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Connection (connected / disconnected)",
+            "fr": "Connexion (connected / disconnected)",
+            "de": "Verbindung (connected / disconnected)",
+            "es": "Conexión (connected / disconnected)"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "ring_device",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "KDE Connect: ring a device",
+        "fr": "KDE Connect : faire sonner un appareil",
+        "de": "KDE Connect: Gerät klingeln lassen",
+        "es": "KDE Connect: hacer sonar un dispositivo"
+      },
+      "description": {
+        "en": "Find my phone: the device rings loudly, even on silent, until you stop it.",
+        "fr": "Localiser mon téléphone : l’appareil sonne fort, même en silencieux, jusqu’à ce que vous l’arrêtiez.",
+        "de": "Mein Telefon finden: Das Gerät klingelt laut, auch stumm geschaltet, bis du es stoppst.",
+        "es": "Encontrar mi teléfono: el dispositivo suena fuerte, incluso en silencio, hasta que lo pare."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "A paired device created in Gladys.",
+            "fr": "Un appareil associé créé dans Gladys.",
+            "de": "Ein gekoppeltes, in Gladys angelegtes Gerät.",
+            "es": "Un dispositivo vinculado creado en Gladys."
+          }
+        }
+      ]
+    },
+    {
+      "key": "send_message",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "KDE Connect: send a message",
+        "fr": "KDE Connect : envoyer un message",
+        "de": "KDE Connect: Nachricht senden",
+        "es": "KDE Connect: enviar un mensaje"
+      },
+      "description": {
+        "en": "Shows a message as a notification of KDE Connect on the device.",
+        "fr": "Affiche un message en notification de KDE Connect sur l’appareil.",
+        "de": "Zeigt eine Nachricht als KDE-Connect-Benachrichtigung auf dem Gerät.",
+        "es": "Muestra un mensaje como notificación de KDE Connect en el dispositivo."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "A paired device created in Gladys.",
+            "fr": "Un appareil associé créé dans Gladys.",
+            "de": "Ein gekoppeltes, in Gladys angelegtes Gerät.",
+            "es": "Un dispositivo vinculado creado en Gladys."
+          }
+        },
+        {
+          "key": "message",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Message",
+            "fr": "Message",
+            "de": "Nachricht",
+            "es": "Mensaje"
+          },
+          "description": {
+            "en": "Scene variables are allowed.",
+            "fr": "Les variables de scène sont acceptées.",
+            "de": "Szenenvariablen sind erlaubt.",
+            "es": "Se admiten variables de escena."
+          },
+          "placeholder": {
+            "en": "Dinner is ready",
+            "fr": "Le dîner est prêt",
+            "de": "Das Essen ist fertig",
+            "es": "La cena está lista"
+          }
+        }
+      ]
+    },
+    {
+      "key": "open_url",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "KDE Connect: open a link",
+        "fr": "KDE Connect : ouvrir un lien",
+        "de": "KDE Connect: Link öffnen",
+        "es": "KDE Connect: abrir un enlace"
+      },
+      "description": {
+        "en": "Opens a link on the device (https, geo, tel, mailto).",
+        "fr": "Ouvre un lien sur l’appareil (https, geo, tel, mailto).",
+        "de": "Öffnet einen Link auf dem Gerät (https, geo, tel, mailto).",
+        "es": "Abre un enlace en el dispositivo (https, geo, tel, mailto)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "A paired device created in Gladys.",
+            "fr": "Un appareil associé créé dans Gladys.",
+            "de": "Ein gekoppeltes, in Gladys angelegtes Gerät.",
+            "es": "Un dispositivo vinculado creado en Gladys."
+          }
+        },
+        {
+          "key": "url",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Link",
+            "fr": "Lien",
+            "de": "Link",
+            "es": "Enlace"
+          },
+          "placeholder": {
+            "en": "https://…",
+            "fr": "https://…",
+            "de": "https://…",
+            "es": "https://…"
+          }
+        }
+      ]
+    },
+    {
+      "key": "share_text",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "KDE Connect: share a text",
+        "fr": "KDE Connect : partager un texte",
+        "de": "KDE Connect: Text teilen",
+        "es": "KDE Connect: compartir un texto"
+      },
+      "description": {
+        "en": "Sends a text to the device (most copy it to the clipboard).",
+        "fr": "Envoie un texte à l’appareil (la plupart le copient dans le presse-papiers).",
+        "de": "Sendet einen Text an das Gerät (die meisten kopieren ihn in die Zwischenablage).",
+        "es": "Envía un texto al dispositivo (la mayoría lo copia al portapapeles)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "A paired device created in Gladys.",
+            "fr": "Un appareil associé créé dans Gladys.",
+            "de": "Ein gekoppeltes, in Gladys angelegtes Gerät.",
+            "es": "Un dispositivo vinculado creado en Gladys."
+          }
+        },
+        {
+          "key": "text",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Text",
+            "fr": "Texte",
+            "de": "Text",
+            "es": "Texto"
+          }
+        }
+      ]
+    },
+    {
+      "key": "run_command",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "KDE Connect: run a command of a computer",
+        "fr": "KDE Connect : lancer une commande d’un ordinateur",
+        "de": "KDE Connect: Befehl eines Computers ausführen",
+        "es": "KDE Connect: ejecutar una orden de un ordenador"
+      },
+      "description": {
+        "en": "Runs a command the computer offers in its \"Run command\" settings of KDE Connect.",
+        "fr": "Lance une commande que l’ordinateur propose dans ses réglages « Exécuter une commande » de KDE Connect.",
+        "de": "Führt einen Befehl aus, den der Computer in seinen KDE-Connect-Einstellungen „Befehl ausführen“ anbietet.",
+        "es": "Ejecuta una orden que el ordenador ofrece en sus ajustes «Ejecutar orden» de KDE Connect."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "A paired device created in Gladys.",
+            "fr": "Un appareil associé créé dans Gladys.",
+            "de": "Ein gekoppeltes, in Gladys angelegtes Gerät.",
+            "es": "Un dispositivo vinculado creado en Gladys."
+          }
+        },
+        {
+          "key": "command",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Command",
+            "fr": "Commande",
+            "de": "Befehl",
+            "es": "Orden"
+          },
+          "description": {
+            "en": "Its name as on the computer.",
+            "fr": "Son nom comme sur l’ordinateur.",
+            "de": "Sein Name wie auf dem Computer.",
+            "es": "Su nombre como en el ordenador."
+          },
+          "placeholder": {
+            "en": "Lock screen",
+            "fr": "Verrouiller l’écran",
+            "de": "Bildschirm sperren",
+            "es": "Bloquear pantalla"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "command_name",
+          "type": "string",
+          "label": {
+            "en": "Command run",
+            "fr": "Commande lancée",
+            "de": "Ausgeführter Befehl",
+            "es": "Orden ejecutada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "mute_ringer",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "KDE Connect: mute the ringer",
+        "fr": "KDE Connect : couper la sonnerie",
+        "de": "KDE Connect: Klingelton stumm",
+        "es": "KDE Connect: silenciar el timbre"
+      },
+      "description": {
+        "en": "Silences the call ringing on the phone (the call goes on).",
+        "fr": "Coupe la sonnerie de l’appel en cours sur le téléphone (l’appel continue).",
+        "de": "Schaltet das Klingeln des Anrufs stumm (der Anruf geht weiter).",
+        "es": "Silencia el timbre de la llamada en el teléfono (la llamada sigue)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "description": {
+            "en": "A paired device created in Gladys.",
+            "fr": "Un appareil associé créé dans Gladys.",
+            "de": "Ein gekoppeltes, in Gladys angelegtes Gerät.",
+            "es": "Un dispositivo vinculado creado en Gladys."
+          }
+        }
+      ]
+    }
+  ]
+}
